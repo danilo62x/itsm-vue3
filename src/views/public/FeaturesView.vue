@@ -1,0 +1,65 @@
+<template>
+  <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <h1 class="text-3xl font-bold text-heading sm:text-4xl">{{ t('features.title') }}</h1>
+      <p class="mt-3 text-muted">{{ t('features.subtitle') }}</p>
+    </div>
+
+    <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div v-for="b in BLOCKS" :key="b.key" class="surface-card rounded-2xl border p-6 transition hover:shadow-theme-md">
+        <span class="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/15">
+          <IconBase :name="b.icon" :size="24" />
+        </span>
+        <h3 class="mt-5 text-lg font-semibold text-heading">{{ t(`landing.features.items.${b.key}.title`) }}</h3>
+        <p class="mt-2 text-sm text-muted">{{ t(`landing.features.items.${b.key}.desc`) }}</p>
+      </div>
+    </div>
+
+    <div class="mt-16 grid gap-6 sm:grid-cols-2">
+      <div v-for="d in DETAIL" :key="d.key" class="surface-card flex items-start gap-4 rounded-2xl border p-6">
+        <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-500 dark:bg-brand-500/15">
+          <IconBase :name="d.icon" :size="20" />
+        </span>
+        <div>
+          <h3 class="text-base font-semibold text-heading">{{ t(`features.detail.${d.key}.title`) }}</h3>
+          <p class="mt-1 text-sm text-muted">{{ t(`features.detail.${d.key}.desc`) }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 overflow-hidden rounded-3xl bg-brand-500 px-6 py-12 text-center">
+      <h2 class="text-2xl font-bold text-white">{{ t('landing.cta.title') }}</h2>
+      <RouterLink
+        to="/registro"
+        class="mt-6 inline-flex h-12 items-center justify-center rounded-lg bg-white px-6 text-sm font-semibold text-brand-600 transition hover:bg-brand-50"
+      >
+        {{ t('landing.cta.button') }}
+      </RouterLink>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+import { usePageTitle } from '@/composables/usePageTitle'
+import IconBase from '@/components/ui/IconBase.vue'
+
+const { t } = useI18n()
+usePageTitle(t('nav.features'))
+
+const BLOCKS = [
+  { icon: 'server', key: 'cmdb' },
+  { icon: 'alert-octagon', key: 'incidents' },
+  { icon: 'git-branch', key: 'changes' },
+  { icon: 'key', key: 'licenses' },
+  { icon: 'layers', key: 'inventory' },
+  { icon: 'shield-check', key: 'security' },
+]
+
+const DETAIL = [
+  { icon: 'cpu', key: 'discovery' },
+  { icon: 'clock', key: 'sla' },
+  { icon: 'bar-chart', key: 'reports' },
+  { icon: 'refresh-cw', key: 'automation' },
+]
+</script>
